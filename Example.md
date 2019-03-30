@@ -1,13 +1,5 @@
 ## DI
 
-You can decide where the parameters come from using the `setParamSource()` method.
-
-* `$boundModels->setParamSource(\Sid\Phalcon\BoundModels\Manager::DISPATCHER);` - `dispatcher->getParam()` (default)
-* `$boundModels->setParamSource(\Sid\Phalcon\BoundModels\Manager::REQUEST_GET);` - `request->getQuery()`
-* `$boundModels->setParamSource(\Sid\Phalcon\BoundModels\Manager::REQUEST_POST);` - `request->getPost()`
-
-Alternatively, you can set custom params using the `setCustomParamSource()` method (eg. `$boundModels->setCustomParamSource(['param1' => 'abc', 'param2' => 'def', 'param3' => 'ghi']);`).
-
 ```php
 $di->set(
     "boundModels",
@@ -17,6 +9,24 @@ $di->set(
         return $boundModels;
     },
     true
+);
+```
+
+You can decide where the parameters come from using the `setParamSource()` method.
+
+* `$boundModels->setParamSource(\Sid\Phalcon\BoundModels\Manager::DISPATCHER);` - `dispatcher->getParam()` (default)
+* `$boundModels->setParamSource(\Sid\Phalcon\BoundModels\Manager::REQUEST_GET);` - `request->getQuery()`
+* `$boundModels->setParamSource(\Sid\Phalcon\BoundModels\Manager::REQUEST_POST);` - `request->getPost()`
+
+Alternatively, you can set custom parameters:
+
+```php
+$boundModels->setCustomParamSource(
+    [
+        "param1" => "abc",
+        "param2" => "def",
+        "param3" => "ghi",
+    ]
 );
 ```
 
